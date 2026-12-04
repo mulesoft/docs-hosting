@@ -27,7 +27,7 @@ To persist data across restarts, use xref:object-store::index.adoc[Object Store 
 If you enable both **Clustering** and **Use Object Store V2** on CloudHub 2.0, all Object Store access routes to Cloud Object Store v2, including internal runtime, policy, and connector usage. This can result in metered, billable usage even if your application doesn't explicitly use Object Store.
 ====
 
-You don't configure apps to use Object Store in CloudHub 2.0. Mule 4 apps support Object Store v2, which you enable in Anypoint Runtime Manager.
+Object Store V2 isn't enabled by default. To persist object store data in CloudHub 2.0, enable Object Store V2 in Anypoint Runtime Manager. Object Store V2 is the only persistent option.
 
 == Before You Begin
 
