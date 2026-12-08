@@ -8,13 +8,16 @@ Creating a private space automatically creates these firewall rules:
 ** HTTPS: port 443
 ** HTTP: port 80
 
-* Two rules that enable outbound connections from within your private space to any host:
+* Three rules that enable outbound connections from within your private space to any host:
 ** TCP: All ports
 ** HTTPS: 443
+** HTTPS: 8443
 
 You can also configure inbound firewall rules that use TCP as the protocol.
 
 To support Anypoint MQ, API Manager, and ObjectStore v2, you must enable outbound traffic on port 443 (HTTPS).
+
+To support Anypoint Monitoring, you must enable outbound traffic on port 8443 (HTTPS).
 
 [NOTE]
 CloudHub 2.0 doesn't support IPv6 firewall rules.
