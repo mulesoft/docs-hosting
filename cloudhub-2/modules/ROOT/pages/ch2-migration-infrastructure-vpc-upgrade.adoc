@@ -8,7 +8,7 @@ Use the VPC upgrade tool to create a CloudHub 2.0 private space that retains an 
 
 The tool provisions a CloudHub 2.0 private space by cloning the configuration of an eligible CloudHub dedicated VPC and using the same CIDR block. Existing Transit Gateway (TGW) and VPN connections transfer to the new CloudHub 2.0 private space.
 
-The default CloudHub certificates are configured as part of the private space's default certificates. The DLB custom domains of the migrated VPC are created as part of the private space's custom TLS certificates.
+The default CloudHub certificates are configured as part of the private space's default certificates. The Dedicated Load Balancer (DLB) custom domains of the migrated VPC are created as part of the private space's custom TLS certificates.
 
 [IMPORTANT] 
 Private spaces created by the VPC upgrade tool don't support inbound Private Link. If you require inbound Private Link, use xref:ch2-migration-infrastructure-new-space.adoc[create a new private space].
@@ -98,6 +98,15 @@ Verify that the private space, its network connections, and its security configu
 IMPORTANT: The VPC upgrade tool migrates DLB certificates on a best-effort basis only. Verify that all certificates are present after the upgrade.
 
 If the upgrade fails, see xref:ch2-migration-troubleshoot.adoc#troubleshoot-vpc-upgrade[VPC Upgrade Issues].
+
+[#enable-cloudhub-2-0-apps-to-communicate-with-cloudhub-apps-via-dlb]
+== Enable CloudHub 2.0 Apps to Communicate with CloudHub Apps via DLB
+
+Anypoint Platform reserves the CloudHub 2.0 infrastructure CIDR `100.67.0.0/16`. Include this CIDR in the DLB allowlist so CloudHub 2.0 applications can reach CloudHub applications through the DLB.
+
+WARNING: The DLB allowlist doesn't display `100.67.0.0/16`, even when the CIDR is active. Each time you add or update the allowlist, include `100.67.0.0/16` again. If you save the allowlist without this CIDR, Anypoint Platform removes it and CloudHub 2.0 to CloudHub connectivity through the DLB can be interrupted.
+
+For the other infrastructure CIDR ranges and the steps to update the allowlist, see xref:ch2-migration-infrastructure-considerations.adoc[Infrastructure Considerations for Migration].
 
 == See Also
 
