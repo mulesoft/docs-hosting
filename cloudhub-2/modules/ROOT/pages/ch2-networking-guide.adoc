@@ -161,7 +161,13 @@ By default, ports `443` and `80` are exposed for all external inbound traffic. Y
 Non-HTTP Ingress::
 
 By default, no non-http ports are open. You can open a fixed list of TCP ports (30500-32500) to allow non-http traffic to flow to your Mule applications. Those ports are only reachable from within the private space or originated from a VPN or a TGW. For more information about how to allow TCP traffic for your private space, see xref:ch2-deploy-api.adoc[].
++
+[IMPORTANT]
+====
+Two networks on the same transit gateway can share an identical or overlapping CIDR. Those networks are two private spaces, or a private space and a CloudHub VPC. Overlapping ranges include `100.64.0.0/16`, `100.66.0.0/16`, and `100.67.0.0/16`. AWS doesn't add routes for the newly attached VPC to the transit gateway route table of the VPC that already uses that CIDR. AWS Transit Gateway behaves this way for any attached VPC. For details, see https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html[Transit gateway attachments to a VPC^] in the AWS documentation.
 
+CloudHub completes the attachment and route association without showing this conflict. After you migrate from CloudHub to CloudHub 2.0, TCP traffic to NodePort services (ports 30500–32500) can fail to reach the private space. The failure occurs when the private space CIDR overlaps a network already connected to the transit gateway. AWS doesn't propagate the routes that this traffic needs.
+====
 
 Egress:: 
 
