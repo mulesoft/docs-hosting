@@ -1,80 +1,152 @@
 = CloudHub 2.0 API
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+:keywords: CloudHub 2.0 API, Application Manager API, bearer token, private space, VPC endpoint
 
-Programmatically manage your CloudHub 2.0 resources with two APIs:
+Use the CloudHub 2.0 API and the Application Manager API to manage infrastructure and applications deployed to CloudHub 2.0. 
 
-*CloudHub 2.0 API*::
-Manages infrastructure-level resources, such as:
-+
-* Manage private spaces:
-** List available TCP ports for a private space
-** Retrieve availability zones and AWS account information.
-** Upgrade a private space.
-* Manage VPC endpoints (Private Link):
-** Create, list, update, and delete VPC endpoints.
-** Get VPC endpoint details and provisioning status.
-* Manage VPNs:
-** Update VPN settings (for example, enable VPN logs).
-* Manage transit gateways:
-** Delete a transit gateway from the organization.
-* Manage schedulers:
-** Reset the scheduler configuration for a specific flow.
+* The CloudHub 2.0 API manages private-space infrastructure, including Amazon Web Services (AWS) virtual private cloud (VPC) endpoints and virtual private networks (VPNs). 
+* The Application Manager API manages application deployments in an environment, including Transmission Control Protocol (TCP) listeners and schedulers. 
 
-*Application Manager API*::
-Manages application-level resources, such as:
-+
-* Deploy and update applications with TCP port mapping.
+These APIs don't manage resources deployed to CloudHub. For CloudHub resources, use the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-api/[CloudHub API] on Anypoint Exchange.
 
-For an interactive reference that includes supported resources, methods, required properties, and expected responses, see https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API] and https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API] on Exchange.
+To deploy and manage CloudHub 2.0 applications from the command line without calling these HTTP APIs, use xref:ch2-deploy-cli.adoc[Anypoint CLI commands for CloudHub 2.0].
 
-These APIs manage only applications and infrastructure deployed to CloudHub 2.0.
-To manage CloudHub 1.0 resources, see https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-api/[CloudHub API].
+[[choose-cloudhub-2-api]]
+== Choose the CloudHub 2.0 API or the Application Manager API
 
-== Base URLs
+Send CloudHub 2.0 infrastructure calls to the CloudHub 2.0 API. Send CloudHub 2.0 application calls to the Application Manager API. Both APIs accept and return JSON, and both require a bearer token. They use different base URLs.
 
-Each API uses a different base URL:
+The table maps each API to the CloudHub 2.0 resources it manages. Append the operation path in xref:ch2-api-reference.adoc[CloudHub 2.0 API Reference] to the base URL for that API. Request and response schemas are on Anypoint Exchange: link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API] and link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API].
 
-[%header,cols="30,70"]
+[%header,cols="22,48,30"]
 |===
-|API |Base URL
-|CloudHub 2.0 API |`+https://anypoint.mulesoft.com/runtimefabric/api+`
-|Application Manager API |`+https://anypoint.mulesoft.com/amc/application-manager/api/v2+`
+|API |Manages |Base URL
+
+|CloudHub 2.0 API
+|Private spaces, outbound VPC endpoints, the inbound endpoint service, VPN settings, and transit gateways
+|`https://anypoint.mulesoft.com/runtimefabric/api`
+
+|Application Manager API
+|Application deployments, TCP port mappings, scheduler property overrides, and migration traffic switching
+|`https://anypoint.mulesoft.com/amc/application-manager/api/v2`
 |===
 
-== Use the CloudHub 2.0 APIs
+A private-space path such as `/organizations/<ORG_ID>/privatespaces/<PRIVATE_SPACE_ID>/vpces` belongs on the CloudHub 2.0 API base URL. A deployment path such as `/organizations/<ORG_ID>/environments/<ENV_ID>/deployments` belongs on the Application Manager API base URL.
 
-You can use any HTTP client with the CloudHub 2.0 APIs.
+[[choose-api-task]]
+== Choose a CloudHub 2.0 API Task
 
-To access operations, you must:
+Match the CloudHub 2.0 task to one API, then open the procedure page for the request body and response fields. Amazon Web Services (AWS) Private Link, TCP listeners, VPN logs, schedulers, and migration traffic switching each have a procedure page. xref:ch2-api-reference.adoc[CloudHub 2.0 API Reference] lists the HTTP method and path.
 
-. Generate an authorization bearer token to authenticate with the API.
-+
-Follow the instructions from xref:access-management::saml-bearer-token.adoc[Anypoint identity] or https://help.salesforce.com/s/articleView?id=001115323&type=1[external identity] to get a bearer access token for your Anypoint organization.
-+
-The token owner must have the appropriate permissions for the resources being managed. For example, managing private spaces requires private space management permissions.
-. Get the organization ID.
-+
-See the https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/console/method/%234250/[`/api/me`] endpoint in https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/pages/home/[Access Management API].
-. Get the environment ID.
-+
-See the https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/console/method/%234762/[`/api/organizations/__ORG_ID__/environments`] endpoint in https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/pages/home/[Access Management API].
+The table names the API and the procedure for each task.
 
+[%header,cols="42,28,30"]
+|===
+|Task |API |Procedure
+
+|List available TCP ports, availability zones, or the AWS account ID, then deploy or update an application with a TCP port mapping
+|CloudHub 2.0 API for port, zone, and account reads. Application Manager API for deploy and update
+|xref:ch2-deploy-api.adoc[Deploy an app with TCP]
+
+|Create, list, get, update, or delete an outbound VPC endpoint
+|CloudHub 2.0 API
+|xref:ps-outbound-private-link.adoc[Set up an outbound Private Link connection]
+
+|Create, read, update, or delete the inbound endpoint service
+|CloudHub 2.0 API
+|xref:ps-inbound-private-link.adoc[Set up an inbound Private Link connection]
+
+|Enable VPN logs on an existing VPN
+|CloudHub 2.0 API
+|xref:ps-manage.adoc#enable-vpn-logs[Enable VPN logs]
+
+|Delete a transit gateway from the organization
+|CloudHub 2.0 API
+|xref:ch2-api-reference.adoc#delete-a-transit-gateway[Delete a transit gateway]
+
+|Upgrade a private space
+|CloudHub 2.0 API
+|xref:ch2-patch-updates.adoc#opt-in-early-infrastructure-upgrades[Opt-in early infrastructure upgrades]
+
+|Override scheduler properties, or reset a scheduler to the application configuration
+|Application Manager API for the property override. The reset call's host isn't printed in the schedules topic
+|xref:ch2-manage-schedules.adoc#override-scheduler-api[Override scheduler properties]
+
+|Set the percentage of traffic CloudHub sends to a CloudHub 2.0 deployment during migration
+|Application Manager API
+|xref:ch2-migration-validate-switch.adoc[Switch traffic and monitor the migration]
+|===
+
+An outbound VPC endpoint lets the private space call a service in AWS. An inbound endpoint service lets your AWS VPC call applications in the private space. Those are different resources and different paths.
+
+[[authenticate-and-collect-identifiers]]
+== Authenticate and Collect Identifiers
+
+Every CloudHub 2.0 API call and every Application Manager API call requires a bearer token. The token owner must have permission for that resource. Paths also require the organization ID, plus the environment ID, private space ID, or deployment ID that the operation targets.
+
+Complete these steps before you call an operation.
+
+. Get a bearer access token for the Anypoint Platform organization. Follow xref:access-management::saml-bearer-token.adoc[get a bearer token with an Anypoint identity] or link:https://help.salesforce.com/s/articleView?id=001115323&type=1[get a bearer token with an external identity].
+. Read the organization ID from Access Management `GET /api/me`. The operation is the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/console/method/%234250[`/api/me` method] on the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/pages/home/[Access Management API].
+. When the path includes an environment, read the environment ID from `GET /api/organizations/<ORG_ID>/environments`. The operation is the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/minor/1.0/console/method/%234762[`/api/organizations/{orgId}/environments` method] on the Access Management API.
+. Take the private space ID or deployment ID from Anypoint Runtime Manager, or from the response of the call that created that resource.
+
+The table defines the placeholders in the examples on this page and in CloudHub 2.0 API Reference. Replace each placeholder, including the angle brackets, with your value.
+
+[%header,cols="28,36,36"]
+|===
+|Placeholder |Identifies |Source
+
+|`<TOKEN>`
+|Bearer access token
+|Anypoint identity or external identity token request
+
+|`<ORG_ID>`
+|Anypoint Platform organization
+|Access Management `GET /api/me`
+
+|`<ENV_ID>`
+|Environment that contains the deployment
+|Access Management `GET /api/organizations/<ORG_ID>/environments`
+
+|`<PRIVATE_SPACE_ID>`
+|CloudHub 2.0 private space
+|Anypoint Runtime Manager
+
+|`<DEPLOYMENT_ID>`
+|CloudHub 2.0 application deployment
+|Anypoint Runtime Manager, or the response from deploy
+|===
+
+Grant the permission in Access Management before you call the API. xref:ps-assign-permissions.adoc[Assigning permissions] describes how to grant a permission to a user or a team.
+
+* To create or manage a private space, a VPC endpoint, the inbound endpoint service, a VPN, or a transit gateway, assign the CloudHub Network Administrator permission.
+* To deploy an application in Anypoint Runtime Manager or with the Application Manager API, assign the Create Applications permission.
+* To view schedules for a CloudHub 2.0 application, also assign the Exchange Viewer permission on the business organization that owns the application asset.
+* To switch migration traffic from CloudHub to CloudHub 2.0, assign the CloudHub Network Administrator permission. Without that permission, traffic switching fails.
+
+[[call-with-curl]]
+== Call the APIs with curl
+
+Use curl, or any HTTP client that can set the same method, URL, and headers. Send `Authorization: Bearer <TOKEN>` on every call. Send `Content-Type: application/json` when the call includes a JSON body. A `GET` without a body doesn't use `Content-Type`.
+
+[[list-vpc-endpoints-for-a-private-space]]
 === List VPC Endpoints for a Private Space
 
-To list all VPC endpoints for a private space, run the following `curl` command:
+This `GET` lists outbound VPC endpoints for one CloudHub 2.0 private space. Run it to confirm the bearer token, organization ID, and private space ID before you create or change endpoints. The create, update, and delete commands are in xref:ps-outbound-private-link.adoc[Set up an outbound Private Link connection].
 
-[source,curl,linenums]
+[source,bash]
 ----
 curl -X GET \
-  --url https://anypoint.mulesoft.com/runtimefabric/api/organizations/{orgId}/privatespaces/{spaceId}/vpces \
-  -H 'Authorization: Bearer AUTH_BEARER_TOKEN'
+  "https://anypoint.mulesoft.com/runtimefabric/api/organizations/<ORG_ID>/privatespaces/<PRIVATE_SPACE_ID>/vpces" \
+  -H "Authorization: Bearer <TOKEN>"
 ----
 
-== Data Format
+A successful list returns HTTP `200` and a JSON array. Each object is one VPC endpoint. Pass `vpceId` on the get, update, and delete paths for that endpoint. This response shows two endpoints in `us-east-1`:
 
-Resources and methods that return or accept a type use the JSON data format.
-Here is an example of data received in JSON format in response to a request to list VPC endpoints:
-
-[source,json,linenums]
+[source,json]
 ----
 [
   {
@@ -101,38 +173,59 @@ Here is an example of data received in JSON format in response to a request to l
 ]
 ----
 
-== Rate Limits
+`name`, `serviceName`, `serviceRegion`, and `serviceOwner` identify the AWS service. `azIds` lists the availability zone IDs attached to the endpoint.
 
-The CloudHub 2.0 API enforces a global rate limit of 15 requests per second per remote IP address.
+[[status-codes-and-rate-limit]]
+== Handle HTTP Status Codes and the Rate Limit
 
-When you reach the rate limit, the API returns a `429` status code.
+The CloudHub 2.0 API allows 15 requests per second for each remote IP address. Above that rate, the API returns HTTP `429`. Wait briefly, then send the same request again. xref:ch2-limits.adoc[Limits in CloudHub 2.0] records this rate limit with the other CloudHub 2.0 limits. This page doesn't state a rate limit for the Application Manager API. Confirm that limit in the Application Manager API specification on Anypoint Exchange.
 
-== Status Codes and Error Handling
+The table lists the HTTP status codes these APIs return and what to do next. A resource can add a code that applies only to that resource. Creating an inbound endpoint service returns `201`, deleting it returns `204`, and a second create on the same private space returns `400`. Those cases are in xref:ps-inbound-private-link.adoc[Set up an inbound Private Link connection].
 
-When you call the CloudHub 2.0 APIs, the following status codes are returned:
-
-[%header,cols="10a,50a"]
+[%header,cols="15,40,45"]
 |===
-|Status Code |Description
-|200 |The operation was successful.
-|201 |The resource was created.
+|Status Code |Cause |What to Do
 
-The `Location` header contains the location of the resource.
-|400 |The request was invalid. Check the request body for details.
-|401 |Authentication failed. Verify your bearer token.
-|403 |The authenticated user doesn't have the required permissions.
-|404 |The resource was not found.
-|429 |The operation was unsuccessful due to reaching the rate limit.
+|`200`
+|The call succeeded
+|Read the JSON body
 
-Retry the operation after a short delay.
-|500 |The operation was unsuccessful.
+|`201`
+|The API created the resource
+|Read the `Location` header for the new resource URL
 
-See the HTTP body for details.
+|`204`
+|The API deleted the resource and returned no body
+|Treat the delete as complete
+
+|`400`
+|The request body or query is invalid
+|Correct the body or query. Read the JSON `message` field for the reason
+
+|`401`
+|The bearer token is missing or rejected
+|Request a new token and send it in the `Authorization` header
+
+|`403`
+|The token owner lacks permission for the resource
+|Assign CloudHub Network Administrator for private-space calls, or Create Applications for deployments, then retry
+
+|`404`
+|The ID doesn't match a resource the token can access
+|Check `<ORG_ID>`, `<ENV_ID>`, `<PRIVATE_SPACE_ID>`, or `<DEPLOYMENT_ID>`
+
+|`429`
+|The caller sent more than 15 requests per second from one IP address to the CloudHub 2.0 API
+|Wait briefly, then send the same request again
+
+|`500`
+|The API failed while processing the call
+|Read the JSON `message` field
 |===
 
-When errors occur, the HTTP response contains a JSON body with an error message:
+A failed call returns a JSON body with a `message` string. The text of `message` is the reason for that failure:
 
-[source,json,linenums]
+[source,json]
 ----
 {
   "message": "Some error message."
@@ -141,9 +234,15 @@ When errors occur, the HTTP response contains a JSON body with an error message:
 
 == See Also
 
-* xref:ch2-api-reference.adoc[]
-* https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API]
-* https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API]
-* https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/[Access Management API]
-* xref:ch2-deploy.adoc[]
-* xref:ps-outbound-private-link.adoc[]
+Related topics for the CloudHub 2.0 API and the Application Manager API:
+
+* xref:ch2-api-reference.adoc[CloudHub 2.0 API Reference]
+* link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API on Anypoint Exchange]
+* link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API on Anypoint Exchange]
+* link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/access-management-api/[Access Management API]
+* xref:ch2-deploy-api.adoc[Deploy an app with TCP]
+* xref:ps-outbound-private-link.adoc[Set up an outbound Private Link connection]
+* xref:ps-inbound-private-link.adoc[Set up an inbound Private Link connection]
+* xref:ch2-manage-schedules.adoc[Manage app schedules]
+* xref:ch2-limits.adoc[Limits in CloudHub 2.0]
+* xref:ps-assign-permissions.adoc[Assigning permissions]
