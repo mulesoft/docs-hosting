@@ -1,99 +1,216 @@
 = CloudHub 2.0 API Reference
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+:keywords: CloudHub 2.0 API, Application Manager API, VPC endpoint, endpoint service, scheduler, TCP
 
-These tables list the most commonly used CloudHub 2.0 API endpoints grouped by category. Each row identifies which API the endpoint belongs to:
+These tables list CloudHub 2.0 API endpoints grouped by task. Each row names the API the endpoint belongs to.
 
 [%header,cols="30,70"]
 |===
 |API |Base URL
-|*CloudHub 2.0 API* |`+https://anypoint.mulesoft.com/runtimefabric/api+`
-|*Application Manager API* |`+https://anypoint.mulesoft.com/amc/application-manager/api/v2+`
+
+|*CloudHub 2.0 API*
+|`https://anypoint.mulesoft.com/runtimefabric/api`
+
+|*Application Manager API*
+|`https://anypoint.mulesoft.com/amc/application-manager/api/v2`
 |===
 
-For full details on request parameters, payloads, and responses, see https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API reference on Exchange] and https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API reference on Exchange].
+Request parameters, payloads, and responses are in the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/[CloudHub 2.0 API] and the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/amc-application-manager/[Application Manager API] on Anypoint Exchange. Authentication, permissions, status codes, and the rate limit are in xref:ch2-api.adoc[CloudHub 2.0 API].
 
 == Deployments (TCP)
 
-Use these Transmission Control Protocol (TCP) endpoints to deploy and update applications with TCP port mappings.
+Use these Application Manager API endpoints to deploy and update CloudHub 2.0 applications with Transmission Control Protocol (TCP) port mappings.
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`POST` |Application Manager |`/organizations/{orgId}/environments/{envId}/deployments` |Deploy a new application with TCP port mapping.
-|`PATCH` |Application Manager |`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}` |Update an existing application's TCP port mapping.
+
+|`POST`
+|Application Manager
+|`/organizations/{orgId}/environments/{envId}/deployments`
+|Deploy an application with TCP port mapping.
+
+|`PATCH`
+|Application Manager
+|`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}`
+|Update an application's TCP port mapping.
 |===
 
-For detailed request and response examples, see xref:ch2-deploy-api.adoc[].
+For request and response examples, see xref:ch2-deploy-api.adoc[Deploy an app with TCP].
 
 == Private Spaces
 
-Use these endpoints to retrieve infrastructure information about a private space, such as available TCP ports, availability zones, and the Amazon Web Services (AWS) account ID.
+Use these CloudHub 2.0 API endpoints to read TCP ports, availability zones, and the Amazon Web Services (AWS) account ID for a private space.
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`GET` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/ports?available=true&count=10` |List available TCP ports for a private space.
-|`GET` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/azs` |List availability zones for a private space.
-|`GET` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/accounts` |Get the AWS account ID associated with a private space.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/ports?available=true&count=10`
+|List available TCP ports for a private space.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/azs`
+|List availability zones for a private space.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/accounts`
+|Get the AWS account ID for a private space.
 |===
 
-For more information, see xref:ch2-deploy-api.adoc[] and xref:ps-outbound-private-link.adoc[].
+For more information, see xref:ch2-deploy-api.adoc[Deploy an app with TCP] and xref:ps-outbound-private-link.adoc[Set up an outbound Private Link connection].
 
 == VPC Endpoints (Private Link)
 
-Use these endpoints to manage Virtual Private Cloud (VPC) endpoints that provide private connectivity through AWS Private Link.
+Use these CloudHub 2.0 API endpoints to manage virtual private cloud (VPC) endpoints from a private space to a service in AWS.
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`POST` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/vpces` |Create a VPC endpoint for a private space.
-|`GET` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/vpces` |List all VPC endpoints for a private space.
-|`GET` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}` |Get VPC endpoint details and provisioning status.
-|`PATCH` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}` |Update a VPC endpoint.
-|`DELETE` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}` |Delete a VPC endpoint.
+
+|`POST`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/vpces`
+|Create a VPC endpoint for a private space.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/vpces`
+|List VPC endpoints for a private space.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}`
+|Get VPC endpoint details and provisioning status.
+
+|`PATCH`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}`
+|Update a VPC endpoint.
+
+|`DELETE`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/vpces/{vpceId}`
+|Delete a VPC endpoint.
 |===
 
-For detailed curl examples, see xref:ps-outbound-private-link.adoc[].
+For curl examples, see xref:ps-outbound-private-link.adoc[Set up an outbound Private Link connection].
+
+== Inbound Endpoint Service
+
+Use these CloudHub 2.0 API endpoints to manage the inbound Private Link endpoint service for a private space. A private space has one endpoint service.
+
+[%header,cols="10,20,35,35"]
+|===
+|Method |API |Endpoint |Description
+
+|`POST`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{privateSpaceId}/endpointservice`
+|Create the endpoint service.
+
+|`GET`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{privateSpaceId}/endpointservice`
+|Read the endpoint service and its AWS status.
+
+|`PATCH`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{privateSpaceId}/endpointservice`
+|Update authorized principals or connected VPC endpoints.
+
+|`DELETE`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{privateSpaceId}/endpointservice`
+|Delete the endpoint service.
+|===
+
+For curl examples and response fields, see xref:ps-inbound-private-link.adoc[Set up an inbound Private Link connection].
 
 == VPNs
 
-Use these endpoints to manage Virtual Private Network (VPN) connections for a private space.
+Use this CloudHub 2.0 API endpoint to update a virtual private network (VPN). To enable logs, set `isLogsEnabled` to `true` on each tunnel. Any other value returns `400`.
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`PATCH` |CloudHub 2.0 |`/organizations/{orgId}/privatespaces/{spaceId}/connections/{connectionId}/vpns/{vpnId}` |Update a VPN (for example, enable VPN logs).
+
+|`PATCH`
+|CloudHub 2.0
+|`/organizations/{orgId}/privatespaces/{spaceId}/connections/{connectionId}/vpns/{vpnId}`
+|Update a VPN, for example to enable VPN logs.
 |===
 
-For more information, see xref:ps-manage.adoc[].
+For the request body, see xref:ps-manage.adoc#enable-vpn-logs[Enable VPN logs].
 
+[[delete-a-transit-gateway]]
 == Transit Gateways
 
-Use these endpoints to manage AWS Transit Gateway attachments for your organization.
+Use this CloudHub 2.0 API endpoint to delete a transit gateway from the organization.
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`DELETE` |CloudHub 2.0 |`/organizations/{orgId}/transitgateways/{tgwId}` |Delete a transit gateway from the organization.
+
+|`DELETE`
+|CloudHub 2.0
+|`/organizations/{orgId}/transitgateways/{tgwId}`
+|Delete a transit gateway from the organization.
 |===
 
-For more information, see xref:ps-manage.adoc[] and the https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/minor/1.0/console/method/%234136/[delete transit gateway API calls].
+For the Exchange entry, see the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/minor/1.0/console/method/%234136/[delete transit gateway method]. UI steps are in xref:ps-manage.adoc[Managing Private Spaces].
 
 == Schedulers
 
-Use these endpoints to manage Scheduler component configurations for deployed applications.
+Use these endpoints to override or reset a CloudHub 2.0 scheduler without redeploying the application. The CloudHub schedules API doesn't return scheduler details for CloudHub 2.0 applications.
 
 [NOTE]
 ====
-The CloudHub schedules REST API doesn't expose scheduler or domain details for CloudHub 2.0 applications. Manage CloudHub 2.0 schedulers only through the CloudHub 2.0 APIs or the Runtime Manager *Schedules* tab. See xref:ch2-manage-schedules.adoc[].
+The schedules topic prints the reset as `DELETE /organizations/{organizationId}/environments/{environmentId}/deployments/{deploymentId}/schedulers/{flowName}` and doesn't print the host. Confirm that host in the Application Manager API specification before you call it. The property override is `PUT` on the Application Manager API.
 ====
 
 [%header,cols="10,20,35,35"]
 |===
 |Method |API |Endpoint |Description
-|`DELETE` |CloudHub 2.0 |`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}/schedulers/{flowName}` |Reset the scheduler configuration for a specific flow.
+
+|`PUT`
+|Application Manager
+|`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}/schedulers/{flowName}`
+|Override scheduler properties for a flow.
+
+|`DELETE`
+|Host not printed
+|`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}/schedulers/{flowName}`
+|Reset the scheduler configuration for a flow.
 |===
 
-For more information, see xref:ch2-manage-schedules.adoc[].
+For request bodies, see xref:ch2-manage-schedules.adoc#override-scheduler-api[Override scheduler properties using the Schedulers API].
+
+== Traffic Switching
+
+Use this Application Manager API endpoint to set the percentage of traffic CloudHub sends to a CloudHub 2.0 deployment during migration.
+
+[%header,cols="10,20,35,35"]
+|===
+|Method |API |Endpoint |Description
+
+|`PUT`
+|Application Manager
+|`/organizations/{orgId}/environments/{envId}/deployments/{deploymentId}/upgradedata/trafficswitching`
+|Set `switchedTraffic` to the percentage of traffic to switch.
+|===
+
+For the request body and rollout steps, see xref:ch2-migration-validate-switch.adoc[Switch traffic and monitor the migration].
+
+== Private Space Upgrade
+
+Upgrade a CloudHub 2.0 private space with the link:https://anypoint.mulesoft.com/exchange/portals/anypoint-platform/f1e97bc6-315a-4490-82a7-23abe036327a.anypoint-platform/cloudhub-20-api/minor/1.0/console/endpoint/%232428/[Upgrade Private Space API] on Anypoint Exchange. The local docs don't print the method or path. The upgrade is irreversible. See xref:ch2-patch-updates.adoc#opt-in-early-infrastructure-upgrades[Opt-in early infrastructure upgrades].
 
 == See Also
 
