@@ -22,7 +22,7 @@ AdoptOpenJDK moved to the Eclipse Foundation and changed its name to the Eclipse
 Download the Enterprise standalone distribution (`+mule-enterprise-standalone-*.zip+`) when you have an Enterprise license. That zip is Mule Enterprise Edition. The Mule Kernel (Community Edition) artifact is `+mule-standalone-*.zip+`. Kernel doesn't accept an Enterprise license and doesn't include clustering.
 
 
-. Download `+mule-enterprise-standalone-*.zip+` from the MuleSoft Support portal at https://help.mulesoft.com or from your MuleSoft account representative, then unzip it. Don't use the Anypoint Studio installer to obtain on-premises runtime. Studio already includes Mule for development.
+. Download `+mule-enterprise-standalone-*.zip+` from https://help.salesforce.com/s/[Salesforce Help] using your Trailblazer ID linked to your MuleSoft account, or from your MuleSoft account representative, then unzip it. For more information, see https://help.salesforce.com/s/articleView?id=005167229&type=1[How to access MuleSoft Downloads]. Don't use the Anypoint Studio installer to obtain on-premises runtime. Studio already includes Mule for development.
 . Set an environment variable called `MULE_HOME` for the `mule` directory inside your extracted folder.
 +
 Example in the `Downloads` directory:
