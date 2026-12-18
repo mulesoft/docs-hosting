@@ -207,6 +207,8 @@ The *Infra Status* column in the *Private Space* page shows the status of infras
 |Status |Description
 |Latest |The private space is running the latest available infrastructure version. It is currently not undergoing an infrastructure upgrade or configuration update.
 |Upgrade Available |An upgrade is available for the private space. You can either initiate an upgrade immediately or schedule a time for the upgrade to begin.
++
+When a newer infrastructure release in the same month is optional, stay on the current release. *Upgrade Available* can appear.
 |Upgrade Scheduled |The private space has an upgrade scheduled for a future date.
 |Queued |The upgrade that was scheduled or initiated is about to begin. You can no longer make changes to the schedule or interrupt the upgrade.
 |Upgrading |The private space is undergoing an infrastructure upgrade, either scheduled, self-triggered, or as part of a monthly infrastructure upgrade. 
