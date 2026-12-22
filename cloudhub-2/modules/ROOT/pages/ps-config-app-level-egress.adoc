@@ -170,12 +170,14 @@ To add application-level egress support to API Manager, add a custom rule group 
 
 The preceding list includes common endpoints. Depending on your use case, add Anypoint Platform hostnames and ports for your application to communicate with the online Anypoint Platform APIs and services that are managed by MuleSoft. See xref:mule-gateway::mule-gateway-hostnames.adoc[].
 
-[NOTE]
-====
-When configuring application-level egress connections to Anypoint MQ, Object Store v2, or API Manager, you must also allow outbound access to all 443 ports at the private-space level separately. For more information about allowing outbound access to 443 ports, visit xref:ps-config-fw-rules.adoc[]. 
+When you configure app-level egress connections to Anypoint MQ, Object Store v2, or API Manager, also allow outbound access on port 443 at the private-space level separately. See xref:ps-config-fw-rules.adoc[].
 
-You can't use custom domains with private space internal DNS.
-====
+If your private space is configured with internal DNS servers, app-level egress rules don't work as expected when you use hostnames for internal domains. This limitation applies to rules in `Default-Egress-Rule-Group` and to custom egress groups that use internal hostnames.
+
+To work around this limitation:
+
+* Create new egress rule groups instead of adding rules to `Default-Egress-Rule-Group`.
+* When you add rules for internal domains, use IP addresses instead of hostnames.
 
 == Performance Impact
 

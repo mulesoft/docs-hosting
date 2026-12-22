@@ -74,6 +74,16 @@ image::internal-dns.png[Internal DNS configuration in the Private Network sectio
 [NOTE]
 You can't add MuleSoft domains or public domains as private space internal DNS.
 
+[[dns-alternatives]]
+=== Resolve Hostnames Without Private DNS
+
+If you can't configure your own private DNS servers, use one of these options:
+
+* Configure a specific zone on your existing DNS server that allows only your private space CIDR block to resolve the hostnames your Mule apps need.
+* Set up a small isolated DNS server with a public or private IP address that accepts connections only from your private space CIDR block, routing traffic through your private connection or the default internet gateway.
+* Create an A or CNAME record for the hostname in a public DNS server, pointing to a private IP address that is reachable only through your private connection.
+* Use static IP addresses directly in your app configuration instead of hostnames, if your private hosts have static IPs.
+
 [[create-connection-to-external-network]]
 == Create a Connection to an External Network
 

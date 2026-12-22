@@ -252,24 +252,42 @@ as long as your applications use the FQDN to request back-end resources.
 [[server-ip-addresses]]
 ==== Server IP Addresses
 
-The _Server IP addresses_ identify the internal DNS servers that resolve requests
-to custom domains.
+The Server IP Addresses field identifies the internal DNS servers that resolve requests to custom domains. To provide redundancy, you can configure multiple internal DNS servers.
 
-To provide redundancy, you can configure multiple internal DNS servers.
+When you configure the IP addresses for the DNS servers, keep these considerations in mind:
 
-When configuring the IP addresses for the DNS servers, keep the following in mind:
+* Configure DNS servers within a private space so that their IP addresses are reachable from the private space; otherwise, DNS resolution fails.
+* Configure all name servers to present the same DNS record.
+* When multiple servers are configured, the private space sends each DNS query to all configured servers simultaneously and accepts the first valid response without retrying the request.
 
-* You configure DNS servers within a private space, so the server IP addresses you configure must be reachable from the private space.
-+
-If the server isn't reachable, DNS resolution fails.
-* If you configure multiple servers, the private space queries any DNS server in the list for the specified domains at any time, in any order.
-* All name servers must present the same DNS record.
-* After the private space receives a valid response from any configured name server, it doesn't retry the request.
-+
-If one of the name servers doesn't have a record for the domain,
-it returns the response `NXDOMAIN` (non-existent domain).
-Because this response is valid, the private space doesn't send the query
-to the other servers.
+If one of the name servers doesn't have a record for the domain, it returns `NXDOMAIN` (nonexistent domain). Because this response is valid, the private space doesn't send the query to the other servers.
+
+You can't use IP addresses from these restricted ranges:
+
+----
+172.17.0.0/16
+100.64.0.0/10
+198.19.0.0/16
+224.0.0.0/4
+169.254.0.0/16
+127.0.0.0/8
+0.0.0.0/8
+----
+
+If you enter an IP address from one of these ranges, the UI shows: `Invalid internal DNS settings: Invalid NS server IP: IP is in restricted range`.
+
+If you configure multiple DNS servers and apps intermittently throw `java.net.UnknownHostException` for internal hostnames, a misconfigured DNS server is likely winning the response race. The private space sends each query to all configured servers simultaneously and uses the first response—even a negative `NXDOMAIN` response from a server that lacks the record.
+
+To troubleshoot this issue, test each DNS server individually from a machine that can reach the private space (for example, the Network Tools app or a machine on your internal network):
+
+[source,console]
+----
+dig @DNS_SERVER_IP HOSTNAME
+----
+
+Replace `DNS_SERVER_IP` with the IP address of the DNS server and `HOSTNAME` with the internal hostname you're testing.
+
+Remove any server that returns `NXDOMAIN` for that domain, and keep only servers that return the correct IP address. If a server times out instead of responding, check whether a firewall is silently dropping UDP port 53 traffic from the private space CIDR range to that server.
 
 [[domains]]
 ==== Domains
