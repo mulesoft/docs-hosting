@@ -89,6 +89,8 @@ Replicas with fewer than 1 vCore:
 * Can burst to higher CPU speeds for a short time
 +
 This ability helps to improve application startup times and to process infrequent, large workloads. Note that application bursting depends on resource availability for nodes and is not guaranteed to occur. If you need consistent performance, use replicas with more vCores.
++
+The heap memory available to fractional vCore replicas is limited (480 MB for 0.1 vCore, 1 GB for 0.2 vCore). Applications that process large payloads, maintain sizable in-memory caches, or run several concurrent flows may exhaust available heap and encounter `OutOfMemoryError`. If your application restarts unexpectedly or shows high heap usage in Anypoint Monitoring, increase the vCore size to gain additional heap memory.
 
 Replicas with 1 or more vCores provide performance consistency.
 

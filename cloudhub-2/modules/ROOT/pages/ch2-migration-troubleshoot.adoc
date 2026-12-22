@@ -278,7 +278,7 @@ Use this table to address deployment states, timeouts, rolling updates, static I
 
 |Application deployment stuck in PENDING state, or replicas TERMINATED/RECOVERING
 |Insufficient cluster capacity or out-of-memory (OOM) errors at startup. The private space may not have enough available resources.
-|Check replica status and reason in Runtime Manager. Increase replica size or count, or reduce memory consumption in the application. Check if other applications in the private space are consuming resources.
+|Check replica status and reason in Runtime Manager. Increase replica size or count, or reduce memory consumption in the application. Check if other applications in the private space are consuming resources. For OOM specifically, review heap usage and GC charts in Anypoint Monitoring, and consider whether the vCore size provides enough heap for your workload. See xref:ch2-architecture.adoc#cloudhub-2-replicas[CloudHub 2.0 Replicas] for the heap allocation per vCore size.
 
 |"Unknown error" when deploying CH2 application after linking to CH1 app
 |The CH1 application was stopped before the link was fully established, causing the deployment to fail.
