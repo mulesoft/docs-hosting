@@ -111,7 +111,7 @@ Traffic egressing to a VPN or Transit Gateway (TGW) originates from the private 
 
 image::ch2-networking-ip-ranges.png[Inbound and outbound IPs listed in the UI]
 
-Private spaces also use several secondary CIDR for internally. 
+Private spaces also use several secondary CIDRs internally.
 
 If you use BGP routing protocols, you can publish these CIDR blocks to your gateway:
 
@@ -125,6 +125,9 @@ If you use BGP routing protocols, you can publish these CIDR blocks to your gate
 Because of this, `100.64.0.0/10` is xref:ps-gather-setup-info.adoc#unusable-cidr[not a supported range] for private spaces.
 
 You can filter these prefixes from the route map.
+
+
+IMPORTANT: If your private space has a Transit Gateway connection, DNS queries can originate from these infrastructure CIDR ranges rather than from your private space CIDR. If your on-premises firewall filters traffic by source IP, make sure that it allows inbound UDP port 53 traffic from `100.64.0.0/16`, `100.66.0.0/16`, `100.67.0.0/16`, and `100.68.0.0/16` to your internal DNS servers.
 
 You can also indicate a reserved range for your on-prem network upon creating your private space. CloudHub 2.0 doesn’t use reserved ranges indicated by customers. For more information, see xref:ps-gather-setup-info.adoc#reserved-cidr[Reserved Corporate CIDR].
 
@@ -145,6 +148,8 @@ CloudHub VPC AWS direct connect connections are deprecated in CloudHub 2.0. Inst
 
 Use a xref:ps-create-configure-tgw.adoc[TGW attachment] to connect a dedicated VPC in CloudHub to a CloudHub 2.0 private space. You must apply the attachments independently in CloudHub and CloudHub 2.0.
 
+NOTE: When you use the VPC Upgrade Tool to migrate a CloudHub VPC to a CloudHub 2.0 private space, the tool reuses the same underlying VPC and CIDR block from the cloud provider. The CloudHub 1.0 CIDR carries over directly to the new private space, so no CIDR overlap or transit gateway (TGW) route conflict occurs. CIDR overlap is a risk only if you create a new private space manually while the original CloudHub VPC is still active and attached to the same TGW.
+
 
 === Firewall Rules and Port Access
 
@@ -160,14 +165,27 @@ By default, ports `443` and `80` are exposed for all external inbound traffic. Y
 
 Non-HTTP Ingress::
 
-By default, no non-http ports are open. You can open a fixed list of TCP ports (30500-32500) to allow non-http traffic to flow to your Mule applications. Those ports are only reachable from within the private space or originated from a VPN or a TGW. For more information about how to allow TCP traffic for your private space, see xref:ch2-deploy-api.adoc[].
+By default, no non-HTTP ports are open. You can open a fixed list of TCP ports (30500–32500) to allow non-HTTP traffic to flow to your Mule apps. Those ports are reachable only from within the private space or from a VPN or transit gateway (TGW). See xref:ch2-deploy-api.adoc[].
++
+In private spaces created with the VPC Upgrade Tool, apps with TCP listeners resolve to infrastructure CIDR IPs (`100.6x.x.x/16`) instead of the private space CIDR. TCP traffic targets backend Kubernetes nodes directly, and those nodes use infrastructure IPs. On-premises clients can't reach these addresses if the infrastructure CIDR isn't in their route table.
 +
 [IMPORTANT]
 ====
-Two networks on the same transit gateway can share an identical or overlapping CIDR. Those networks are two private spaces, or a private space and a CloudHub VPC. Overlapping ranges include `100.64.0.0/16`, `100.66.0.0/16`, and `100.67.0.0/16`. AWS doesn't add routes for the newly attached VPC to the transit gateway route table of the VPC that already uses that CIDR. AWS Transit Gateway behaves this way for any attached VPC. For details, see https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html[Transit gateway attachments to a VPC^] in the AWS documentation.
-
-CloudHub completes the attachment and route association without showing this conflict. After you migrate from CloudHub to CloudHub 2.0, TCP traffic to NodePort services (ports 30500–32500) can fail to reach the private space. The failure occurs when the private space CIDR overlaps a network already connected to the transit gateway. AWS doesn't propagate the routes that this traffic needs.
+Two networks on the same TGW—such as two private spaces, or a private space and a CloudHub VPC—can share an identical or overlapping CIDR (`100.64.0.0/16`, `100.66.0.0/16`, or `100.67.0.0/16`). AWS doesn't add routes for the newly attached VPC to the TGW route table of the VPC that already uses that CIDR, and CloudHub completes the attachment without showing this conflict. As a result, after you migrate from CloudHub to CloudHub 2.0, TCP traffic to NodePort services (ports 30500–32500) can fail to reach the private space. See https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html[Transit gateway attachments to a VPC^] in the AWS documentation.
 ====
+
+To work around this routing issue, follow the approach that matches your deployment.
+
+For a single migrated private space, add these infrastructure CIDR routes to your VPN provider or TGW connection:
+
+----
+100.64.0.0/16
+100.66.0.0/16
+100.67.0.0/16
+100.68.0.0/16
+----
+
+For multiple migrated private spaces connected to the same on-premises network, adding these routes isn't viable because each private space uses the same infrastructure CIDR ranges, which causes route conflicts. Create a new native private space instead of using the VPC Upgrade Tool.
 
 Egress:: 
 
